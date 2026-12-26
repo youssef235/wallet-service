@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wallet Service · محفظة إلكترونية بدفتر قيد مزدوج</title>
-  <meta name="description" content="محفظة إلكترونية مبنية على Spring Boot: شحن، وتحويلات بين المستخدمين، ودفتر قيد مزدوج يتوازن مع كل عملية.">
-  <meta name="theme-color" content="#0D100E">
+  <title>محفظة إلكترونية بدفتر قيد مزدوج · Wallet Service</title>
+  <meta name="description" content="محفظة إلكترونية مبنية على Spring Boot: شحن، وتحويلات بين المستخدمين، ودفتر قيد مزدوج يتوازن مع كل عملية. جرّبها مباشرة من الصفحة.">
+  <meta name="theme-color" content="#F7F5F1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E0F10'/%3E%3Crect x='7' y='9' width='18' height='14' fill='none' stroke='%23F7F5F1' stroke-width='2'/%3E%3Crect x='7' y='14' width='18' height='3' fill='%231D4E5F'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,83 +17,188 @@
       <span class="brand__name">Wallet Service</span>
     </a>
     <nav class="topnav" aria-label="روابط أساسية">
+      <a href="#demo">جرّب المحفظة</a>
       <a href="/swagger-ui/index.html">الـAPI</a>
       <a href="https://github.com/youssef235/wallet-service" target="_blank" rel="noopener">الكود</a>
       <span class="topnav__version" dir="ltr" lang="en">v1.0</span>
     </nav>
   </header>
 
-  <main class="blocks">
+  <main class="wrap">
 
-    <section class="ink" aria-labelledby="title">
-      <p class="eyebrow" dir="ltr" lang="en">WALLET.BENAA.SITE</p>
-
-      <h1 class="headline" id="title">كل حركة مالية<br><span class="headline__accent">مسجَّلة مرتين.</span></h1>
-
-      <p class="lede">محفظة إلكترونية مبنية على Spring&nbsp;Boot: شحن، وتحويلات بين المستخدمين، ودفتر قيد مزدوج يتوازن مع كل عملية.</p>
-
-      <div class="actions">
-        <a class="btn btn--solid" href="/swagger-ui/index.html">
-          جرّب الـAPI
-          <svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
-        </a>
-        <a class="btn btn--line" href="https://github.com/youssef235/wallet-service" target="_blank" rel="noopener">
-          <span class="btn__glyph" dir="ltr" aria-hidden="true">&lt;/&gt;</span>اعرض الكود
-        </a>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero__main">
+        <p class="eyebrow" dir="ltr" lang="en">WALLET.BENAA.SITE</p>
+        <h1 class="headline" id="title">كل حركة مالية<br><span class="headline__accent">مسجَّلة مرتين.</span></h1>
       </div>
 
-      <p class="sample">
-        <span class="sample__label"><span class="sample__dot" aria-hidden="true"></span>مثال على قيد: شحن من بطاقة</span>
-        <span class="sample__value" dir="ltr" lang="en">50.00 EGP · متوازن</span>
-      </p>
+      <div class="hero__side">
+        <p class="lede">محفظة إلكترونية مبنية على Spring&nbsp;Boot: شحن، وتحويلات بين المستخدمين، ودفتر قيد مزدوج يتوازن مع كل عملية.</p>
+        <div class="actions">
+          <a class="btn btn--solid" href="#demo">جرّب المحفظة الآن</a>
+          <a class="btn btn--line" href="/swagger-ui/index.html">وثائق الـAPI</a>
+          <a class="btn btn--quiet" href="https://github.com/youssef235/wallet-service" target="_blank" rel="noopener">الكود على GitHub</a>
+        </div>
+      </div>
     </section>
 
-    <div class="stack">
+    <section class="demo" id="demo" aria-labelledby="demo-title">
 
-      <section class="balance" aria-labelledby="balance-label">
-        <h2 class="balance__label" id="balance-label">صافي الدفتر بعد كل قيد</h2>
-        <p class="balance__value" dir="ltr">0.00</p>
-        <p class="balance__note">المدين يساوي الدائن في كل قيد، ومراجعة الحسابات تؤكد ذلك بعد كل عملية.</p>
-      </section>
+      <div class="demo__head">
+        <p class="eyebrow eyebrow--ar">تجربة مباشرة</p>
+        <h2 id="demo-title">جرّب المحفظة</h2>
+        <p class="demo__lede">ثلاث خطوات على الـAPI الحقيقي: أنشئ حسابًا، واشحن رصيدًا، وحوّل مبلغًا إلى حساب آخر. كل النداءات تُنفَّذ من هذه الصفحة على النطاق نفسه.</p>
+        <p class="tag">بيئة تجريبية · الدفع وهمي</p>
+      </div>
 
-      <section class="guarantees" aria-labelledby="guarantees-label">
-        <div class="guarantees__head">
-          <h2 id="guarantees-label">ضمانات مبنية في الكود</h2>
-          <span class="guarantees__count" dir="ltr" lang="en">03 / 03</span>
+      <div class="demo__grid">
+
+        <div class="steps">
+
+          <section class="step" id="step-register" data-state="active" aria-labelledby="step1-title">
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">1</span>
+              <h3 id="step1-title">إنشاء حساب</h3>
+            </div>
+            <p class="step__text">الحساب يفتح محفظة برصيد صفر. البيانات هنا للاختبار فقط، ولا حاجة إلى بريد حقيقي.</p>
+
+            <form class="form" id="form-register" novalidate>
+              <div class="field">
+                <label for="reg-email">البريد الإلكتروني</label>
+                <input id="reg-email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" spellcheck="false" placeholder="name@example.com">
+              </div>
+              <div class="field">
+                <label for="reg-name">الاسم الكامل</label>
+                <input id="reg-name" name="fullName" type="text" autocomplete="name" placeholder="الاسم كما تريده في المحفظة">
+              </div>
+              <div class="field">
+                <label for="reg-pass">كلمة المرور</label>
+                <input id="reg-pass" name="password" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل">
+                <p class="field__hint">من 8 إلى 72 حرفًا.</p>
+              </div>
+              <button class="btn btn--solid btn--block" type="submit" id="btn-register">أنشئ الحساب</button>
+            </form>
+
+            <div class="account" id="account-summary" hidden>
+              <span class="account__label">الحساب</span>
+              <span class="account__email" id="account-email" dir="ltr"></span>
+              <span class="account__state">تم إنشاء المحفظة</span>
+              <button class="account__reset" type="button" id="btn-reset">حساب آخر</button>
+            </div>
+
+            <div class="notice" id="notice-register" role="alert" hidden></div>
+          </section>
+
+          <section class="step" id="step-topup" data-state="locked" aria-labelledby="step2-title">
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">2</span>
+              <h3 id="step2-title">شحن الرصيد</h3>
+            </div>
+            <p class="step__text">اشحن 100 جنيهًا عبر صفحة الدفع التجريبية، ثم ارجع إلى هذه الصفحة لترى الرصيد بعد الشحن.</p>
+            <p class="step__meta">الرصيد الحالي: <b id="balance-inline" dir="ltr">0.00</b> ج.م</p>
+
+            <button class="btn btn--solid btn--block" type="button" id="btn-topup" disabled>اشحن 100 جنيهًا</button>
+
+            <div class="paybox" id="pay-pending" hidden>
+              <p class="paybox__text">فُتحت صفحة الدفع في تبويب جديد. اضغط «ادفع» هناك، ثم ارجع إلى هذه الصفحة.</p>
+              <div class="paybox__actions">
+                <button class="btn btn--solid" type="button" id="btn-recheck">تحقّقتُ من الدفع · حدّث الرصيد</button>
+                <button class="btn btn--line" type="button" id="btn-reopen">إعادة فتح صفحة الدفع</button>
+              </div>
+            </div>
+
+            <div class="notice" id="notice-topup" role="alert" hidden></div>
+          </section>
+
+          <section class="step" id="step-transfer" data-state="locked" aria-labelledby="step3-title">
+            <div class="step__head">
+              <span class="step__num" aria-hidden="true">3</span>
+              <h3 id="step3-title">تحويل مبلغ</h3>
+            </div>
+            <p class="step__text">حوّل 25 جنيهًا إلى حساب آخر. إن لم يكن البريد مسجَّلًا، ننشئ له حسابًا تجريبيًا تلقائيًا ثم نُتمّ التحويل.</p>
+
+            <form class="form" id="form-transfer" novalidate>
+              <div class="field">
+                <label for="tr-email">بريد المستلم</label>
+                <input id="tr-email" name="recipientEmail" type="email" dir="ltr" inputmode="email" autocomplete="off" spellcheck="false">
+              </div>
+              <button class="btn btn--solid btn--block" type="submit" id="btn-transfer" disabled>حوّل 25 جنيهًا</button>
+            </form>
+
+            <div class="notice" id="notice-transfer" role="alert" hidden></div>
+          </section>
+
+          <p class="steps__note">لا تُدخل بيانات حقيقية. البطاقة والمبالغ وهمية، والحسابات التي تُنشأ هنا تُستخدم للتجربة فقط.</p>
+
         </div>
 
-        <ol class="list">
-          <li>
-            <span class="list__num" aria-hidden="true">01</span>
-            <div class="list__body">
-              <h3>توقيع HMAC على كل webhook</h3>
-              <p>لا يتغيّر أي رصيد قبل التحقق من التوقيع، وكل طلب غير موقّع يُرفض قبل تنفيذه.</p>
-            </div>
-          </li>
-          <li>
-            <span class="list__num" aria-hidden="true">02</span>
-            <div class="list__body">
-              <h3>شحن <span lang="en" dir="ltr">idempotent</span></h3>
-              <p>الطلب نفسه بالمفتاح نفسه يُنفَّذ مرة واحدة، وإعادة الإرسال لا تضاعف الرصيد.</p>
-            </div>
-          </li>
-          <li>
-            <span class="list__num" aria-hidden="true">03</span>
-            <div class="list__body">
-              <h3>دفتر مزدوج</h3>
-              <p>لكل عملية طرفان، ومراجعة الحسابات (reconciliation) تتأكد من أن صافي الدفتر صفر بعد كل قيد.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
+        <aside class="wallet" aria-labelledby="wallet-title">
+          <div class="wallet__top">
+            <p class="wallet__label" id="wallet-title"><span class="wallet__dot" aria-hidden="true"></span>المحفظة</p>
+            <p class="wallet__badge">تجريبي</p>
+          </div>
 
-    </div>
+          <p class="wallet__balance">
+            <span id="balance" dir="ltr">0.00</span>
+            <span class="wallet__cur">ج.م</span>
+          </p>
+          <p class="wallet__caption">الرصيد المتاح</p>
+
+          <dl class="wallet__facts">
+            <div><dt>الحساب</dt><dd id="fact-email" dir="ltr">—</dd></div>
+            <div><dt>العملة</dt><dd dir="ltr">EGP</dd></div>
+            <div><dt>قيود الدفتر</dt><dd id="fact-count" dir="ltr">0</dd></div>
+          </dl>
+
+          <div class="ledger">
+            <h3 class="ledger__title">الدفتر</h3>
+            <p class="ledger__hint" id="ledger-hint">لا توجد قيود بعد. ابدأ بالخطوة الأولى.</p>
+            <ul class="ledger__list" id="ledger-list"></ul>
+          </div>
+
+          <p class="wallet__src" dir="ltr" lang="en">GET /api/v1/wallet/transactions</p>
+        </aside>
+
+      </div>
+    </section>
+
+    <section class="guarantees" aria-labelledby="guarantees-title">
+      <div class="guarantees__head">
+        <h2 id="guarantees-title">ضمانات مبنية في الكود</h2>
+        <span class="guarantees__count" dir="ltr" lang="en">03 / 03</span>
+      </div>
+      <ol class="guarantees__list">
+        <li>
+          <span class="guarantees__num" aria-hidden="true">01</span>
+          <h3>توقيع HMAC على كل webhook</h3>
+          <p>لا يتغيّر أي رصيد قبل التحقق من التوقيع، وكل طلب غير موقَّع يُرفض قبل تنفيذه.</p>
+        </li>
+        <li>
+          <span class="guarantees__num" aria-hidden="true">02</span>
+          <h3>شحن <span lang="en" dir="ltr">idempotent</span></h3>
+          <p>الطلب نفسه بالمفتاح نفسه يُنفَّذ مرة واحدة، وإعادة الإرسال لا تضاعف الرصيد.</p>
+        </li>
+        <li>
+          <span class="guarantees__num" aria-hidden="true">03</span>
+          <h3>دفتر مزدوج</h3>
+          <p>لكل عملية طرفان، ومراجعة الحسابات تتأكد من أن صافي الدفتر صفر بعد كل قيد.</p>
+        </li>
+      </ol>
+    </section>
+
   </main>
 
   <footer class="strip">
-    <p class="strip__tech" dir="ltr" lang="en">Java 21 · Spring Boot · PostgreSQL · Flyway</p>
-    <p class="strip__url" dir="ltr" lang="en">wallet.benaa.site</p>
+    <div class="wrap strip__inner">
+      <p class="strip__tech" dir="ltr" lang="en">Java 21 · Spring Boot · PostgreSQL · Flyway</p>
+      <p class="strip__url" dir="ltr" lang="en">wallet.benaa.site</p>
+    </div>
   </footer>
 
+  <noscript>
+    <p class="noscript">تجربة المحفظة تحتاج تشغيل JavaScript في المتصفح.</p>
+  </noscript>
+
+  <script src="js/app.js" defer></script>
 </body>
 </html>
