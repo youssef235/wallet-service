@@ -27,7 +27,13 @@ import org.springframework.web.bind.annotation.ResponseBody;
 @ConditionalOnProperty(name = "app.paymob.enabled", havingValue = "false", matchIfMissing = true)
 class StubCheckoutController {
 
-    private static final AtomicLong TRANSACTION_IDS = new AtomicLong(900_000_000L);
+    // The webhook handler treats a transaction id it has seen as an already
+    // processed payment (existsByPaymobTransactionId), and this counter lives in
+    // memory: a restart put it back at its seed, so the first stub payment after
+    // a deploy reused an id, was answered ALREADY_PROCESSED, and credited
+    // nothing - the trial page then said "the top-up has not arrived yet".
+    // Seeding from the clock keeps the ids unique across restarts.
+    private static final AtomicLong TRANSACTION_IDS = new AtomicLong(System.currentTimeMillis() * 1000L);
 
     private final TopUpRepository topUpRepository;
     private final HandlePaymobWebhookUseCase handlePaymobWebhookUseCase;
