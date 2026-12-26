@@ -1,0 +1,286 @@
+/* Wallet Service — landing page
+   Typography: Alexandria (headlines), IBM Plex Sans Arabic (text), IBM Plex Mono (numbers)
+   All fonts are local files in ./fonts — no CDN, no external requests. */
+
+@font-face{
+  font-family:"Plex Arabic";
+  src:url("fonts/plex-arabic-400.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Plex Arabic";
+  src:url("fonts/plex-arabic-700.woff2") format("woff2");
+  font-weight:700;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Alexandria";
+  src:url("fonts/alexandria-var.woff2") format("woff2");
+  font-weight:100 900;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Plex Mono";
+  src:url("fonts/plex-mono-400.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+
+:root{
+  --ink:#0D100E;
+  --cream:#F3EFE6;
+  --lime:#C6F24A;
+  --cream-72:rgba(243,239,230,.72);
+  --cream-16:rgba(243,239,230,.16);
+  --ink-62:rgba(13,16,14,.62);
+  --ink-14:rgba(13,16,14,.14);
+  --body:#3E423D;
+  --text:"Plex Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Alexandria","Plex Arabic",system-ui,sans-serif;
+  --mono:"Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--text);
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:2px}
+.topbar :focus-visible{outline-color:var(--ink)}
+
+/* ---------- top bar ---------- */
+.topbar{
+  height:3.5rem;
+  padding:0 1.375rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.brand{display:flex;align-items:center;gap:.5rem;text-decoration:none}
+.brand__mark{width:.625rem;height:.625rem;background:var(--ink);flex:none}
+.brand__name{font-size:.875rem;font-weight:700;letter-spacing:.01em}
+.topnav{display:flex;align-items:center;gap:.875rem}
+.topnav a{font-size:.72rem;font-weight:700;text-decoration:none}
+.topnav a:hover{text-decoration:underline;text-underline-offset:4px}
+.topnav__version{
+  font-family:var(--mono);font-size:.5625rem;letter-spacing:.06em;
+  border:1px solid rgba(13,16,14,.3);padding:.125rem .3125rem;
+}
+
+/* ---------- blocks ---------- */
+.blocks{flex:1;display:flex;flex-direction:column}
+
+.ink{
+  background:var(--ink);
+  color:var(--cream);
+  padding:1.625rem 1.375rem 1.375rem;
+  display:flex;
+  flex-direction:column;
+}
+.eyebrow{
+  font-family:var(--mono);font-size:.59375rem;letter-spacing:.18em;
+  color:var(--lime);
+}
+.headline{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:2.5rem;
+  line-height:1.03;
+  letter-spacing:-.03em;
+  margin-top:.875rem;
+}
+.headline__accent{color:var(--lime)}
+.lede{
+  font-size:.9375rem;
+  line-height:1.7;
+  color:var(--cream-72);
+  margin-top:.875rem;
+  max-width:30rem;
+}
+.actions{display:flex;flex-direction:column;gap:.5rem;margin-top:1.125rem}
+.btn{
+  height:2.9375rem;
+  padding:0 1rem;
+  border-radius:999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  font-size:.84rem;
+  font-weight:700;
+  text-decoration:none;
+  transition:transform .15s ease,background-color .15s ease,border-color .15s ease;
+}
+.btn--solid{background:var(--lime);color:var(--ink)}
+.btn--solid:hover{background:#D4F86B}
+.btn--line{border:1px solid rgba(243,239,230,.34);color:var(--cream)}
+.btn--line:hover{border-color:rgba(243,239,230,.7);background:rgba(243,239,230,.06)}
+.btn:active{transform:translateY(1px)}
+.btn__arrow{width:.8125rem;height:.8125rem;flex:none}
+.btn__arrow path{stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:square}
+.btn__glyph{font-family:var(--mono);font-size:.6875rem}
+
+.sample{display:none}
+
+/* ---------- balance block ---------- */
+.balance{
+  padding:1.25rem 1.375rem 1.125rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  background:linear-gradient(122deg,#149E5C 0%,#17BE6A 52%,#C6F24A 100%);
+  background-size:170% 170%;
+  animation:drift 20s ease-in-out infinite;
+}
+@keyframes drift{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+@media (prefers-reduced-motion:reduce){
+  .balance{animation:none}
+  .btn{transition:none}
+}
+.balance__label{font-size:.72rem;font-weight:700;color:rgba(13,16,14,.88)}
+.balance__value{
+  font-family:var(--mono);
+  font-size:3.875rem;
+  line-height:.86;
+  letter-spacing:-.055em;
+  margin-top:.5rem;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  text-align:right;
+}
+.balance__note{
+  margin-top:.625rem;
+  text-align:right;
+  font-size:.6875rem;
+  line-height:1.55;
+  color:rgba(13,16,14,.82);
+}
+
+/* ---------- guarantees block ---------- */
+.guarantees{
+  flex:1;
+  padding:1rem 1.375rem 1.125rem;
+  display:flex;
+  flex-direction:column;
+}
+.guarantees__head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:1rem;
+}
+.guarantees__head h2{font-size:.72rem;font-weight:700}
+.guarantees__count{font-family:var(--mono);font-size:.5625rem;color:var(--ink-62)}
+.list{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-direction:column;flex:1;
+  margin-top:.125rem;
+}
+.list li{
+  display:flex;
+  gap:.75rem;
+  padding:.5625rem 0;
+  border-bottom:1px solid var(--ink-14);
+  align-items:flex-start;
+  flex:1;
+}
+.list li:last-child{border-bottom:0;padding-bottom:0}
+.list__num{
+  font-family:var(--display);
+  font-size:.6875rem;
+  font-weight:700;
+  color:var(--ink-62);
+  flex:0 0 1.125rem;
+  width:1.125rem;
+  text-align:right;
+  padding-top:.15em;
+}
+.list__body{flex:1;min-width:0}
+.list h3{font-size:.78rem;font-weight:700;line-height:1.4}
+.list p{font-size:.6875rem;line-height:1.55;color:var(--body);margin-top:.125rem}
+
+/* ---------- footer strip ---------- */
+.strip{
+  background:var(--ink);
+  color:var(--cream);
+  min-height:2.625rem;
+  padding:.6875rem 1.375rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1.5rem;
+}
+.strip__tech{
+  font-family:var(--mono);
+  font-size:.53125rem;
+  letter-spacing:.06em;
+  color:rgba(243,239,230,.82);
+}
+.strip__url{display:none;font-family:var(--mono);font-size:.53125rem;color:var(--lime)}
+
+/* ---------- desktop ---------- */
+@media (min-width:1080px){
+  .topbar{height:4rem;padding:0 2.5rem}
+  .brand__name{font-size:.9375rem}
+  .topnav{gap:1.5rem}
+  .topnav a{font-size:.78rem}
+  .topnav__version{font-size:.625rem;padding:.1875rem .4375rem}
+
+  .blocks{display:grid;grid-template-columns:56% 44%}
+  .stack{display:grid;grid-template-rows:53% 47%;min-width:0}
+
+  .ink{padding:3.5rem 3.25rem 2.75rem}
+  .eyebrow{font-size:.65625rem}
+  .headline{font-size:5.75rem;margin-top:1.5rem}
+  .lede{font-size:1.0625rem;max-width:25rem;margin-top:auto}
+  .actions{flex-direction:row;gap:.6875rem;margin-top:1.375rem}
+  .btn{height:3.375rem;padding:0 1.625rem;font-size:.875rem}
+  .btn__arrow{width:.875rem;height:.875rem}
+  .btn__glyph{font-size:.75rem}
+
+  .sample{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    margin-top:1.375rem;
+    padding-top:.9375rem;
+    border-top:1px solid var(--cream-16);
+    font-size:.78rem;
+    color:rgba(243,239,230,.78);
+  }
+  .sample__label{display:flex;align-items:center;gap:.5rem}
+  .sample__dot{width:.375rem;height:.375rem;border-radius:50%;background:var(--lime);flex:none}
+  .sample__value{font-family:var(--mono);font-size:.72rem;color:rgba(243,239,230,.6)}
+
+  .balance{padding:2.75rem 2.5rem 2.375rem}
+  .balance__label{font-size:.75rem}
+  .balance__value{font-size:6.5rem;margin-top:.5rem}
+  .balance__note{font-size:.8125rem;max-width:26rem;margin-top:.625rem}
+
+  .guarantees{padding:1.5rem 2.5rem 1.75rem}
+  .guarantees__head h2{font-size:.75rem}
+  .guarantees__count{font-size:.625rem}
+  .list{margin-top:.375rem}
+  .list li{padding:1rem 0;gap:1.125rem;align-items:flex-start}
+  .list__num{font-size:.8125rem;flex-basis:1.375rem;width:1.375rem}
+  .list h3{font-size:.9375rem}
+  .list p{font-size:.78125rem;margin-top:.25rem;max-width:26rem}
+
+  .strip{min-height:3.25rem;padding:0 2.5rem;justify-content:space-between}
+  .strip__tech{font-size:.71875rem}
+  .strip__url{display:block;font-size:.6875rem}
+}

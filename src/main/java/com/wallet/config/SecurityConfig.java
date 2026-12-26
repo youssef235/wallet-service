@@ -40,7 +40,10 @@ public class SecurityConfig {
                         // only while Paymob is switched off.
                         .requestMatchers("/stub-checkout/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**").permitAll()
-                        .requestMatchers("/", "/index.html", "/favicon.ico", "/error", "/css/**", "/js/**").permitAll()
+                        // The landing page and its own assets: one stylesheet and four local
+                        // woff2 fonts. No CDN, nothing loaded from another host.
+                        .requestMatchers("/", "/index.html", "/styles.css", "/fonts/**",
+                                "/favicon.ico", "/error", "/css/**", "/js/**").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
