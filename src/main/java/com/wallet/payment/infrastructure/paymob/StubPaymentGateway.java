@@ -18,13 +18,24 @@ class StubPaymentGateway implements PaymentGateway {
 
     private static final Logger log = LoggerFactory.getLogger(StubPaymentGateway.class);
 
+    /** Where this deployment answers: the stub page is opened in a browser, so the
+     *  link has to point at the public host, never at localhost. */
+    private final String publicBaseUrl;
+
+    StubPaymentGateway(@org.springframework.beans.factory.annotation.Value(
+            "${app.public-base-url:http://localhost:8081}") String publicBaseUrl) {
+        this.publicBaseUrl = publicBaseUrl.endsWith("/")
+                ? publicBaseUrl.substring(0, publicBaseUrl.length() - 1)
+                : publicBaseUrl;
+    }
+
     @Override
     public PaymentIntent createPaymentIntent(Long topUpId, String merchantOrderId, long amountMinor,
                                              String currency, String customerEmail, String customerFullName) {
         log.info("Stub payment gateway: pretending to create Paymob payment for top-up {} ({} {})",
                 topUpId, amountMinor, currency);
         long fakeOrderId = 10_000_000L + topUpId;
-        String fakeUrl = "http://localhost:8081/stub-checkout/" + merchantOrderId;
+        String fakeUrl = publicBaseUrl + "/stub-checkout/" + merchantOrderId;
         return new PaymentIntent(fakeOrderId, fakeUrl);
     }
 }

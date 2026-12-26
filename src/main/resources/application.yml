@@ -19,6 +19,9 @@ server:
   port: ${SERVER_PORT:8081}
 
 app:
+  # The public origin this deployment answers on: the stub payment page and any
+  # link we hand a user is built from it. Defaults to localhost for a dev run.
+  public-base-url: ${APP_PUBLIC_BASE_URL:http://localhost:8081}
   jwt:
     secret: ${JWT_SECRET}
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
