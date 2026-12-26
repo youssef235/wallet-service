@@ -36,6 +36,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         // Public: Paymob servers call it, authenticity comes from HMAC verification.
                         .requestMatchers("/api/webhooks/paymob").permitAll()
+                        // The stub payment page a user opens from the top-up link, present
+                        // only while Paymob is switched off.
+                        .requestMatchers("/stub-checkout/**").permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui.html", "/swagger-ui/**").permitAll()
                         .requestMatchers("/", "/index.html", "/favicon.ico", "/error", "/css/**", "/js/**").permitAll()
                         .requestMatchers("/actuator/health").permitAll()
