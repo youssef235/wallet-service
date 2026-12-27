@@ -94,10 +94,15 @@
               <span class="step__num" aria-hidden="true">2</span>
               <h3 id="step2-title">شحن الرصيد</h3>
             </div>
-            <p class="step__text">اشحن 100 جنيهًا عبر صفحة الدفع التجريبية، ثم ارجع إلى هذه الصفحة لترى الرصيد بعد الشحن.</p>
+            <p class="step__text">اكتب المبلغ الذي تريد شحنه عبر صفحة الدفع التجريبية، ثم ارجع إلى هذه الصفحة لترى الرصيد بعد الشحن.</p>
             <p class="step__meta">الرصيد الحالي: <b id="balance-inline" dir="ltr">0.00</b> ج.م</p>
 
-            <button class="btn btn--solid btn--block" type="button" id="btn-topup" disabled>اشحن 100 جنيهًا</button>
+            <div class="field">
+              <label for="topup-amount">المبلغ (ج.م)</label>
+              <input id="topup-amount" name="topupAmount" type="text" dir="ltr" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="100.00">
+            </div>
+
+            <button class="btn btn--solid btn--block" type="button" id="btn-topup" disabled>اشحن المبلغ</button>
 
             <div class="paybox" id="pay-pending" hidden>
               <p class="paybox__text">فُتحت صفحة الدفع في تبويب جديد. اضغط «ادفع» هناك، ثم ارجع إلى هذه الصفحة.</p>
@@ -115,14 +120,18 @@
               <span class="step__num" aria-hidden="true">3</span>
               <h3 id="step3-title">تحويل مبلغ</h3>
             </div>
-            <p class="step__text">حوّل 25 جنيهًا إلى حساب آخر. إن لم يكن البريد مسجَّلًا، ننشئ له حسابًا تجريبيًا تلقائيًا ثم نُتمّ التحويل.</p>
+            <p class="step__text">اكتب المبلغ الذي تريد تحويله وبريد المستلم. إن لم يكن البريد مسجلًا، ننشئ له حسابًا تجريبيًا تلقائيًا ثم نكمل التحويل.</p>
 
             <form class="form" id="form-transfer" novalidate>
               <div class="field">
                 <label for="tr-email">بريد المستلم</label>
                 <input id="tr-email" name="recipientEmail" type="email" dir="ltr" inputmode="email" autocomplete="off" spellcheck="false">
               </div>
-              <button class="btn btn--solid btn--block" type="submit" id="btn-transfer" disabled>حوّل 25 جنيهًا</button>
+              <div class="field">
+                <label for="tr-amount">المبلغ (ج.م)</label>
+                <input id="tr-amount" name="transferAmount" type="text" dir="ltr" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="25.00">
+              </div>
+              <button class="btn btn--solid btn--block" type="submit" id="btn-transfer" disabled>حوّل المبلغ</button>
             </form>
 
             <div class="notice" id="notice-transfer" role="alert" hidden></div>

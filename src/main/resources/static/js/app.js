@@ -5,8 +5,10 @@
 
   var API = '/api/v1';
   var STORE = 'wallet-demo-v1';
-  var TOPUP_MINOR = 10000;   /* 100.00 ج.م */
-  var TRANSFER_MINOR = 2500; /* 25.00 ج.م */
+  /* المبالغ يكتبها الزائر بنفسه. الجنيه الواحد يساوي 100 وحدة صغرى،
+     والحد الأدنى جنيه واحد والحد الأقصى خمسة آلاف جنيه. */
+  var MIN_AMOUNT_MINOR = 100;    /* 1.00 ج.م */
+  var MAX_AMOUNT_MINOR = 500000; /* 5000.00 ج.م */
   var POLL_MS = 3000;
   var POLL_TRIES = 40;
 
@@ -39,6 +41,27 @@
 
   function isEmail(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+  }
+
+  /* يقرأ المبلغ الذي كتبه الزائر ويحوّله إلى الوحدات الصغرى التي يقبلها الـAPI.
+     يقبل رقمًا موجبًا بمنزلتين عشريتين كحد أقصى، ويعيد رسالة عربية عند الخطأ. */
+  function readAmount(raw) {
+    var text = String(raw == null ? '' : raw).trim();
+    if (!text) return { problem: 'اكتب المبلغ أولًا.' };
+    if (!/^\d{1,7}(\.\d{1,2})?$/.test(text)) {
+      return { problem: 'اكتب المبلغ بأرقام بمنزلتين عشريتين كحد أقصى، مثل 37.50.' };
+    }
+    var minor = Math.round(Number(text) * 100);
+    if (!isFinite(minor) || minor <= 0) {
+      return { problem: 'المبلغ يجب أن يكون أكبر من صفر.' };
+    }
+    if (minor < MIN_AMOUNT_MINOR) {
+      return { problem: 'أقل مبلغ يمكن إدخاله هو 1.00 ج.م.' };
+    }
+    if (minor > MAX_AMOUNT_MINOR) {
+      return { problem: 'أكبر مبلغ يمكن إدخاله هو 5000.00 ج.م.' };
+    }
+    return { minor: minor };
   }
 
   function randomHex(bytes) {
@@ -316,10 +339,14 @@
   function onTopUp() {
     if (!state.token) return;
     clearNotice(el.noticeTopup);
+
+    var amount = readAmount(el.topupAmount.value);
+    if (amount.problem) { showNotice(el.noticeTopup, 'error', amount.problem); return; }
+
     setBusy(el.btnTopup, true);
     state.balanceBeforePay = state.balanceMinor;
 
-    api('/topups', { method: 'POST', body: { amountMinor: TOPUP_MINOR } }).then(function (res) {
+    api('/topups', { method: 'POST', body: { amountMinor: amount.minor } }).then(function (res) {
       var data = (res && res.data) || {};
       state.payUrl = data.paymentUrl || '';
       if (!state.payUrl) throw new Error('no payment url');
@@ -396,10 +423,10 @@
     return err && err.status === 422 && /could not be completed/i.test(String((err.body || {}).message || ''));
   }
 
-  function transferOnce(email) {
+  function transferOnce(email, amountMinor) {
     return api('/wallet/transfers', {
       method: 'POST',
-      body: { recipientEmail: email, amountMinor: TRANSFER_MINOR, idempotencyKey: newKey() }
+      body: { recipientEmail: email, amountMinor: amountMinor, idempotencyKey: newKey() }
     }).then(function (res) { return (res && res.data) || {}; });
   }
 
@@ -425,17 +452,20 @@
     var to = (el.trEmail.value || '').trim().toLowerCase();
     if (!isEmail(to)) { showNotice(el.noticeTransfer, 'error', 'أدخل بريدًا إلكترونيًا صحيحًا للمستلم.'); return; }
     if (to === state.email) { showNotice(el.noticeTransfer, 'error', 'لا يمكن التحويل إلى المحفظة نفسها. استخدم بريدًا آخر.'); return; }
-    if (state.balanceMinor < TRANSFER_MINOR) {
-      showNotice(el.noticeTransfer, 'error', 'الرصيد غير كافٍ. اشحن المحفظة من الخطوة الثانية أولًا.');
+
+    var amount = readAmount(el.trAmount.value);
+    if (amount.problem) { showNotice(el.noticeTransfer, 'error', amount.problem); return; }
+    if (state.balanceMinor < amount.minor) {
+      showNotice(el.noticeTransfer, 'error', 'الرصيد لا يكفي هذا المبلغ. رصيدك الآن ' + money(state.balanceMinor) + ' ج.م، اشحن المحفظة من الخطوة الثانية أولًا.');
       return;
     }
 
     setBusy(el.btnTransfer, true);
 
-    transferOnce(to).catch(function (err) {
+    transferOnce(to, amount.minor).catch(function (err) {
       if (!isRecipientMissing(err)) throw err;
       showNotice(el.noticeTransfer, 'info', 'لا يوجد حساب بهذا البريد. جارٍ إنشاء حساب تجريبي للمستلم…');
-      return createRecipient(to).then(function () { return transferOnce(to); });
+      return createRecipient(to).then(function () { return transferOnce(to, amount.minor); });
     }).then(function (data) {
       showNotice(el.noticeTransfer, 'ok', 'تم التحويل. رصيدك الآن ' + money(data.senderBalanceAfterMinor) + ' ج.م، والقيد ظاهر في الدفتر.');
       setStep(el.stepTransfer, 'done');
@@ -495,12 +525,14 @@
       balance: $('balance'),
       balanceInline: $('balance-inline'),
       btnTopup: $('btn-topup'),
+      topupAmount: $('topup-amount'),
       payPending: $('pay-pending'),
       btnRecheck: $('btn-recheck'),
       btnReopen: $('btn-reopen'),
       noticeTopup: $('notice-topup'),
       formTransfer: $('form-transfer'),
       trEmail: $('tr-email'),
+      trAmount: $('tr-amount'),
       btnTransfer: $('btn-transfer'),
       noticeTransfer: $('notice-transfer'),
       factEmail: $('fact-email'),
@@ -530,7 +562,7 @@
     if (state.token) {
       markRegistered();
       refresh(true).then(function () {
-        if (state.balanceMinor >= TRANSFER_MINOR) {
+        if (state.balanceMinor > 0) {
           setStep(el.stepTransfer, 'active');
           el.btnTransfer.disabled = false;
         }
